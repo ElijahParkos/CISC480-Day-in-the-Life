@@ -197,6 +197,7 @@ dialog[open]::backdrop {
 }
 
 #close-popup {
+    align-self: flex-start;
     width: auto;
     border-radius: 15px;
     padding: 8px 12px;
@@ -328,14 +329,6 @@ body.title-screen .title {
     margin-bottom: 30px;
 }
 
-body.title-screen #logo {
-    position: static;
-    order: 2;
-    width: auto;
-    height: 135px;
-    margin-right: 30px;
-}
-
 body.title-screen .text-container {
     width: 100%;
     background: none;
@@ -349,4 +342,28 @@ body.title-screen #textbox {
     line-height: 55px;
     font-weight: 400;
     color: var(--palette-light-purple);
+}
+
+#popup {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#consequence-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+#consequence-icon {
+    width: 60px;
+    height: 60px;
+    flex: none;
+}
+
+#consequence {
+    flex: 1;   
+    margin: 0;
+    min-width: 0;
 }

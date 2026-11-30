@@ -22,6 +22,13 @@ const backgrounds = {
     'Sunday': 'images/sundayReset.jpg',
     'Event': 'images/event.jpg'
 }
+
+const consequence_icons = {
+    'highest': 'images/highest.png',
+    'middle': 'images/middle.png',
+    'lowest': 'images/lowest.png'
+}
+
 fetch('./scenarios.json')
     .then((res) => res.json())
     .then((data) => {
@@ -115,6 +122,9 @@ function getComment() {
 function showConsequence(selected_option) {
     const consequence_text = document.querySelector('#consequence');
     const option = scenarios[current].Options[selected_option];
+    const icon = getConsequenceIcon(option.score);
+    document.querySelector('#consequence-icon').src = consequence_icons[icon];
+    document.querySelector('dialog').dataset.icon = icon;
     if(!("Consequence" in option)) return;
     consequence_text.textContent = option.Consequence;
     const dialog = document.querySelector('dialog');
@@ -128,4 +138,10 @@ function closeConsequence() {
 
 function getDayType() {
     return scenarios[current].Day_Type || '';
+}
+
+function getConsequenceIcon(score) {
+    if (score >= 4) return 'highest';
+    if (score == 3 | score == 2) return 'middle';
+    return 'lowest'; 
 }
