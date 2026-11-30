@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Day in the Life</title>
     <link href="./main.css" rel="stylesheet">
-    <script src="./ending.js" defer></script>
-    <script src="./game.js" defer></script>
+    <script src="scripts/main.js" type="module"></script>
 </head>
 <body>
     <main>
@@ -20,8 +19,13 @@
                 <p id="textbox">Scenario 1</p>
             </div>
 
-            <div id="ending-screen" style="display: none;">
-
+            <div id="ending-screen" hidden class="text-container">
+                <div class="textbox">
+                    <h2 id="section-heading"></h2>
+                    <h3 id="rank" hidden></h3>
+                    <button type="button" class="score-toggle">How does the score work?</button>
+                    <p id="score-text" hidden>Every choice is ranked on a scale of 1 to 5 points. The more sustainable the choice, the more points it earns. Your percentage shows where your day landed between the least sustainable and the most sustainable day you could have had. There is not just one correct answer. Many scenarios have more than one choice that earns the top score, and even a small step up from the lowest option raises your score.</p>
+                </div>
             </div>
         </div>
 
@@ -30,6 +34,17 @@
             <button class="choice-btn" id="choice2">Choice 2</button>
             <button class="choice-btn" id="choice3">Choice 3</button>
             <button class="choice-btn" id="choice4">Choice 4</button>
+        </div>
+
+        <div id="ending-content" class="ending-panel" hidden>
+            <h3>Let's take a closer look:</h3>
+            <div class="accordion"></div>
+        </div>
+
+        <div id="comment-container" class="ending-panel" style="display: none;">
+            <h2 id="comment"></h2>
+            <p id="encouragement">Sustainability is a journey. There is no one right answer, and nobody can do everything perfectly. What matters is working towards living more sustainably in little ways each day.</p>
+            <button id="play-again" type="button" class="choice-btn">Play again</button>
         </div>
     </main>
 

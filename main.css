@@ -195,6 +195,7 @@ dialog[open]::backdrop {
 #ending-screen {
     box-sizing: border-box;
     padding: 10px 25px;
+    overflow-y: auto;
 }
 
 body.ending main {
@@ -279,4 +280,35 @@ body.ending main {
 .accordion-icon {
     font-size: 1.2rem;
     font-weight: bold;
+}
+
+#section-heading {
+    text-align: center;
+}
+
+#rank {
+    text-align: center;
+    color: var(--palette-black);
+}
+
+#encouragement {
+    text-align: center;
+    color: var(--palette-purple);
+}
+
+#comment-container {
+    flex-direction: column;
+    align-items: center;
+}
+
+#comment {
+    text-align: center;
+}
+
+#play-again {
+    height: auto;
+    padding: 1em;
+    width: 150px;
+    text-align: center;
+    min-height: 0px;
 }
