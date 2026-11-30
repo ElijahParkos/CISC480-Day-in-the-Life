@@ -16,6 +16,7 @@ let scenarios = {};   // loaded from scenarios.json
 let current = null;   // id of the scenario on screen
 
 const backgrounds = {
+    'Title': 'images/Title.jpg',
     'Move-In': 'images/moveIn.jpg',
     'Move-Out': 'images/moveOut.jpg',
     'Sunday': 'images/sundayReset.jpg',
@@ -31,6 +32,8 @@ fetch('./scenarios.json')
 function showScenario(id) {
     current = id;
     const s = scenarios[id];
+
+    document.body.classList.toggle('title-screen', id === scenarios.Start);
 
     if (backgrounds[s.Day_Type]) {
         document.body.style.backgroundImage = `url("${backgrounds[s.Day_Type]}")`;
