@@ -398,3 +398,14 @@ body.title-screen #textbox {
     text-align: center;
     min-height: 0px;
 }
+
+.guides-link {
+    color: var(--palette-purple);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.guides-link:hover,
+.guides-link:focus-visible {
+    text-decoration-thickness: 3px;
+}
