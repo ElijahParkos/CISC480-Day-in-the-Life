@@ -10,6 +10,12 @@
     font-weight: bold;
 }
 
+@font-face {
+    font-family: 'Avenir';
+    src: url("fonts/AvenirNextDemi.woff2") format("woff2");
+    font-weight: 600;
+}
+
 :root {
     --palette-white: #FFFFFF;
     --palette-black: #000000;
@@ -17,6 +23,7 @@
     --palette-purple: #510c76;
     --palette-light-gray: #dddedf;
     --palette-dark-gray: #b2b5b7;
+    --palette-light-purple: #9e28b5;
 
     --semi-transparent-background: color-mix(in srgb, var(--palette-white) 75%, transparent);
     --modal-background: color-mix(in srgb, var(--palette-black) 60%, transparent);
@@ -42,6 +49,10 @@ body.ending {
     font-family: 'Avenir';
     background-image: url("images/background1.jpg");
     background-attachment: fixed;
+}
+
+h1 {
+    font-weight: 600;
 }
 
 main {
@@ -82,7 +93,7 @@ main {
 
 .choice-container {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));;
     background-color: var(--semi-transparent-background);
     border-radius: 15px;
     margin-bottom: 25px;
@@ -186,6 +197,7 @@ dialog[open]::backdrop {
 }
 
 #close-popup {
+    align-self: flex-start;
     width: auto;
     border-radius: 15px;
     padding: 8px 12px;
@@ -195,6 +207,7 @@ dialog[open]::backdrop {
 #ending-screen {
     box-sizing: border-box;
     padding: 10px 25px;
+    overflow-y: auto;
 }
 
 body.ending main {
@@ -279,4 +292,109 @@ body.ending main {
 .accordion-icon {
     font-size: 1.2rem;
     font-weight: bold;
+}
+
+#notext-logo { display: none; }
+
+body.title-screen #logo { display: none; }
+
+body.title-screen #notext-logo {
+    display: block;
+    order: 2;
+    height: 135px;
+    width: auto;
+    margin-right: 30px;
+}
+
+body.title-screen .banner {
+    box-sizing: border-box;
+    width: 98%;
+    margin-top: 27px;
+    padding: 20px 64px 18px;
+    border-radius: 20px;
+    align-items: stretch;
+}
+
+body.title-screen .top-row {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+body.title-screen .title {
+    margin: 0;
+    font-size: 128px;
+    font-weight: 600;
+    line-height: 130px;
+    margin-bottom: 30px;
+}
+
+body.title-screen .text-container {
+    width: 100%;
+    background: none;
+    box-shadow: none;
+}
+
+body.title-screen #textbox {
+    margin: 0;
+    padding: 0;
+    font-size: 40px;
+    line-height: 55px;
+    font-weight: 400;
+    color: var(--palette-light-purple);
+}
+
+#popup {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#consequence-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+#consequence-icon {
+    width: 60px;
+    height: 60px;
+    flex: none;
+}
+
+#consequence {
+    flex: 1;   
+    margin: 0;
+    min-width: 0;
+}
+#section-heading {
+    text-align: center;
+}
+
+#rank {
+    text-align: center;
+    color: var(--palette-black);
+}
+
+#encouragement {
+    text-align: center;
+    color: var(--palette-purple);
+}
+
+#comment-container {
+    flex-direction: column;
+    align-items: center;
+}
+
+#comment {
+    text-align: center;
+}
+
+#play-again {
+    height: auto;
+    padding: 1em;
+    width: 150px;
+    text-align: center;
+    min-height: 0px;
 }
