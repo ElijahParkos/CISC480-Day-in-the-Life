@@ -23,6 +23,7 @@ const TEXTBOX = document.getElementById('textbox');
 // This constant holds the filepaths to each background image (one is used for each path)
 
 const BACKGROUNDS = {
+    'Title': 'images/Title.jpg',
     'Move-In': './images/moveIn.jpg',
     'Move-Out': './images/moveOut.jpg',
     'Sunday': './images/sundayReset.jpg',
@@ -53,6 +54,8 @@ function showScenario(nextId) {
     currentScenarioId = nextId;
     const NEXT_SCENARIO = scenarios[nextId];
 
+    document.body.classList.toggle('title-screen', nextId === scenarios.Start);
+
     if (BACKGROUNDS[NEXT_SCENARIO.Day_Type]) {
         document.body.style.backgroundImage = `url("${BACKGROUNDS[NEXT_SCENARIO.Day_Type]}")`;
     }
@@ -76,7 +79,7 @@ function progressScenario(choiceIndex) {
 
     // Pop up the consequence if one exists for the choice you made
 
-    showConsequence(SELECTED_OPTION?.Consequence);
+    showConsequence(SELECTED_OPTION?.Consequence, SELECTED_OPTION?.score);
 
 
     // Record the choice for the summary
