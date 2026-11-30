@@ -1,6 +1,7 @@
 {
     "Start": "Day_Selection",
     "Day_Selection": {
+        "Day_Type": "Title",
         "Text": "You're a UST student, what will you do today?",
         "Options" : [
             {"Choice1": "Today is Move-In Day!", "Next": "Scenario1"},
