@@ -39,7 +39,7 @@ const PHOTO_OVERRIDES = {
 
 // Counts photo requests so an older photo that loads late cannot replace a newer one
 let backgroundRequest = 0;
-
+let currentBackgroundPath = '';
 // Returns the file path of the photo for one scenario number
 function getScenarioPhotoPath(number) {
     return `${SCENARIO_PHOTO_FOLDER}scenario${number}.jpg`;
@@ -50,8 +50,10 @@ function setBackgroundFromList(paths, request) {
     const [path, ...rest] = paths;
     const IMG = new Image();
     IMG.onload = () => {
-        if (request === backgroundRequest) document.body.style.backgroundImage = `url("${path}")`;
-    };
+        if (request === backgroundRequest) {
+    document.body.style.backgroundImage = `url("${path}")`;
+    currentBackgroundPath = path;
+}
     IMG.onerror = () => {
         if (rest.length > 0) setBackgroundFromList(rest, request);
     };
@@ -70,6 +72,7 @@ function showScenarioBackground(scenarioId, dayType) {
         PATHS.push(getScenarioPhotoPath(n));
     }
     PATHS.push(BACKGROUNDS[dayType]);
+    if (currentBackgroundPath) document.body.style.backgroundImage = `url("${currentBackgroundPath}")`;
     backgroundRequest++;
     setBackgroundFromList(PATHS.filter(Boolean), backgroundRequest);
 }
