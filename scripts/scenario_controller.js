@@ -24,12 +24,55 @@ const TEXTBOX = document.getElementById('textbox');
 
 const BACKGROUNDS = {
     'Title': 'images/Title.jpg',
-    'Move-In': './images/moveIn.jpg',
-    'Move-Out': './images/moveOut.jpg',
-    'Sunday': './images/sundayReset.jpg',
-    'Event': './images/event.jpg'
+    'Move-In': './images/scenario1.jpg',
+    'Move-Out': './images/scenario6.jpg',
+    'Sunday': './images/scenario11.jpg',
+    'Event': './images/scenario16.jpg'
 }
 
+
+const SCENARIO_PHOTO_FOLDER = './images/';
+
+// Maps a scenario's file name to a different photo to use when that scenario has no photo of its own
+const PHOTO_OVERRIDES = {
+};
+
+// Counts photo requests so an older photo that loads late cannot replace a newer one
+let backgroundRequest = 0;
+
+// Returns the file path of the photo for one scenario number
+function getScenarioPhotoPath(number) {
+    return `${SCENARIO_PHOTO_FOLDER}scenario${number}.jpg`;
+}
+
+// Tries each path in the list in order and sets the first photo that loads as the background
+function setBackgroundFromList(paths, request) {
+    const [path, ...rest] = paths;
+    const IMG = new Image();
+    IMG.onload = () => {
+        if (request === backgroundRequest) document.body.style.backgroundImage = `url("${path}")`;
+    };
+    IMG.onerror = () => {
+        if (rest.length > 0) setBackgroundFromList(rest, request);
+    };
+    IMG.src = path;
+}
+
+// Sets the background to the photo for a scenario
+function showScenarioBackground(scenarioId, dayType) {
+    const MATCH = scenarioId.match(/^Scenario(\d+)$/);
+    if (!MATCH) return;
+    const NUMBER = Number(MATCH[1]);
+    const PATHS = [getScenarioPhotoPath(NUMBER)];
+    const OVERRIDE = PHOTO_OVERRIDES[`scenario${NUMBER}`];
+    if (OVERRIDE) PATHS.push(OVERRIDE);
+    for (let n = NUMBER - 1; scenarios[`Scenario${n}`]?.Day_Type === dayType; n--) {
+        PATHS.push(getScenarioPhotoPath(n));
+    }
+    PATHS.push(BACKGROUNDS[dayType]);
+    backgroundRequest++;
+    setBackgroundFromList(PATHS.filter(Boolean), backgroundRequest);
+}
 
 // Fetches and parses the data from scenarios.json
 async function fetchScenarios() {
@@ -59,6 +102,9 @@ function showScenario(nextId) {
     if (BACKGROUNDS[NEXT_SCENARIO.Day_Type]) {
         document.body.style.backgroundImage = `url("${BACKGROUNDS[NEXT_SCENARIO.Day_Type]}")`;
     }
+    // Replaces the day photo with this scenario's own photo
+    showScenarioBackground(nextId, NEXT_SCENARIO.Day_Type);
+    
     TEXTBOX.textContent = NEXT_SCENARIO.Text;
     CHOICE_1_BTN.textContent = NEXT_SCENARIO.Options[0].Text;
     CHOICE_2_BTN.textContent = NEXT_SCENARIO.Options[1].Text;
