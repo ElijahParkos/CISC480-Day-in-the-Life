@@ -50,6 +50,7 @@ function setBackgroundFromList(paths, request) {
     const IMG = new Image();
     IMG.onload = () => {
         if (request === backgroundRequest) document.body.style.backgroundImage = `url("${path}")`;
+    };
     IMG.onerror = () => {
         if (rest.length > 0) setBackgroundFromList(rest, request);
     };
