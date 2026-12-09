@@ -37,7 +37,7 @@ const SCENARIO_PHOTO_FOLDER = './images/';
 const PHOTO_OVERRIDES = {
 };
 
-// Counts photo requests so an older photo that loads late cannot replace a newer one
+// Counts photo requests so an older photo that loads late can't replace a newer one
 let backgroundRequest = 0;
 // Remembers the photo currently on screen so it can be restored while the next one loads
 let currentBackgroundPath = '';
