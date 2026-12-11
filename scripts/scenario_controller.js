@@ -1,6 +1,6 @@
 import { showConsequence } from "./consequence_popup.js";
 import { showEndingSummary } from "./ending_summary.js";
-import { recordChoice } from "./choice_history.js";
+import { recordChoice, getScores } from "./choice_history.js";
 
 
 // The following constants refer to the four buttons in the html
@@ -140,9 +140,15 @@ function progressScenario(choiceIndex) {
     const SELECTED_OPTION = CURRENT_SCENARIO.Options[choiceIndex];
 
 
+    // Get best possible score for scenario player is currently answering
+
+    const SCORES = getScores(CURRENT_SCENARIO);
+    const BEST = SCORES.length > 0 ? Math.max(...SCORES) : 0;
+
+
     // Pop up the consequence if one exists for the choice you made
 
-    showConsequence(SELECTED_OPTION?.Consequence, SELECTED_OPTION?.score);
+    showConsequence(SELECTED_OPTION?.Consequence, SELECTED_OPTION?.score, BEST);
 
 
     // Record the choice for the summary

@@ -8,24 +8,37 @@ const CONSEQUENCE_TEXT = document.querySelector('#consequence');
 
 const CONSEQUENCE_ICONS = {
     'highest': 'images/highest.png',
+    'mid-high': 'images/mid-high.png',
     'middle': 'images/middle.png',
+    'mid-low': 'images/mid-low.png',
     'lowest': 'images/lowest.png'
 }
 
 
 // Returns the key for the icon, depending on the score passed in
-function getConsequenceIcon(score) {
-    if (score >= 4) return 'highest';
-    if (score == 3 | score == 2) return 'middle';
-    return 'lowest'; 
+function getConsequenceIcon(score, best) {
+    if (best == 5) {
+        if (score == 5) return 'highest';
+        if (score == 4) return 'mid-high';
+        if (score == 3) return 'middle';
+        if (score == 2) return 'mid-low';
+        return 'lowest';
+    } else {
+        // if best possible score for a scenario == 4, don't use 3rd icon
+        if (score == 4) return 'highest';
+        if (score == 3) return 'mid-high';
+        if (score == 2) return 'mid-low';
+        return 'lowest';
+    }
 }
+
 
 // Opens the consequence modal
 // Text is a string containing the text content of the consequence to be shown
-export function showConsequence(text, score) {
+export function showConsequence(text, score, best) {
     if(!text) return;
 
-    const ICON = getConsequenceIcon(score);
+    const ICON = getConsequenceIcon(score, best);
     document.querySelector('#consequence-icon').src = CONSEQUENCE_ICONS[ICON];
     document.querySelector('dialog').dataset.icon = ICON;
 
