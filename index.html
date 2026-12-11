@@ -8,13 +8,15 @@
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
     <script src="scripts/main.js" type="module"></script>
 </head>
-<body>
+<body class="title-screen">
     <main>
         <div class="banner">
             <div class="top-row">
+                <button id="back-btn">Back</button>
+                <h1 class="title">A Day in the Life</h1>
                 <img src="images/sustainablesmallcrestlogoai.png" id="logo">
                 <img src="images/osi-shield.png" id="notext-logo">
-                <h1 class="title">A Day in the Life</h1>
+                
             </div>
 
             <div class="text-container">
@@ -61,7 +63,10 @@
                 <img src="" id="consequence-icon" width="60" height="60" alt="">
                 <p id="consequence"></p>
             </div>
-            <button id="close-popup" class="choice-btn">Close</button>
+            <div id="popup-btns">
+                <button id="close-popup" class="choice-btn">Next</button>
+                <button id="retry-popup" class="choice-btn">Retry</button>
+            </div>
         </div>
     </dialog>
 </body>

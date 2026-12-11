@@ -18,7 +18,7 @@ let worstPossible = 0;
 // Tracks choices in CHOICE_HISTORY
 // Current_scenario is an object containing the scenario that was shown when the choice was made
 // Selected_option is an object containing the option that is being recorded
-export function recordChoice(current_scenario, selected_option) {
+export function recordChoice(current_scenario, currentScenarioId, selected_option) {
     const QUESTION = current_scenario?.Text;
     const CHOICE = selected_option?.Text;
     const SELECTED_SCORE = selected_option?.score;
@@ -32,7 +32,8 @@ export function recordChoice(current_scenario, selected_option) {
         score: SELECTED_SCORE,
         best: BEST,
         worst: WORST,
-        consequence: CONSEQUENCE || ''
+        consequence: CONSEQUENCE || '',
+        id: currentScenarioId
     });
 
 
@@ -41,6 +42,18 @@ export function recordChoice(current_scenario, selected_option) {
     earnedPoints += SELECTED_SCORE;
     bestPossible += BEST;
     worstPossible += WORST;
+}
+
+// Removes the most recent choice from the history and returns it
+export function popChoice() {
+    const CHOICE = CHOICE_HISTORY.pop();
+    if(CHOICE) {
+        earnedPoints -= CHOICE.score;
+        bestPossible -= CHOICE.best;
+        worstPossible -= CHOICE.worst;
+    }
+
+    return CHOICE;
 }
 
 

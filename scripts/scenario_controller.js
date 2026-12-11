@@ -1,14 +1,15 @@
 import { showConsequence } from "./consequence_popup.js";
 import { showEndingSummary } from "./ending_summary.js";
-import { recordChoice, getScores } from "./choice_history.js";
+import { recordChoice, getScores, popChoice } from "./choice_history.js";
 
 
-// The following constants refer to the four buttons in the html
+// The following constants refer to the four choice buttons and back button in the html
 
 const CHOICE_1_BTN = document.getElementById('choice1');
 const CHOICE_2_BTN = document.getElementById('choice2');
 const CHOICE_3_BTN = document.getElementById('choice3');
 const CHOICE_4_BTN = document.getElementById('choice4');
+const BACK_BTN = document.getElementById('back-btn');
 
 // Add event listeners to the buttons
 
@@ -16,6 +17,7 @@ CHOICE_1_BTN.addEventListener('click', ()=>{progressScenario(0)});
 CHOICE_2_BTN.addEventListener('click', ()=>{progressScenario(1)});
 CHOICE_3_BTN.addEventListener('click', ()=>{progressScenario(2)});
 CHOICE_4_BTN.addEventListener('click', ()=>{progressScenario(3)});
+BACK_BTN.addEventListener('click', regressScenario);
 
 const TEXTBOX = document.getElementById('textbox');
 
@@ -146,24 +148,38 @@ function progressScenario(choiceIndex) {
     const BEST = SCORES.length > 0 ? Math.max(...SCORES) : 0;
 
 
+    // Create a callback function for the consequence popup
+
+    const NEXT_SCENARIO = () => {
+        // Record the choice for the summary
+
+        if (currentScenarioId !== scenarios.Start) recordChoice(CURRENT_SCENARIO, currentScenarioId, SELECTED_OPTION);
+
+  
+        // Move on to the next scenario, or the ending if there is none
+        
+        if (SELECTED_OPTION?.Next) showScenario(SELECTED_OPTION.Next);
+        else showEndingSummary();
+    };
+
+
     // Pop up the consequence if one exists for the choice you made
 
-    showConsequence(SELECTED_OPTION?.Consequence, SELECTED_OPTION?.score, BEST);
+    showConsequence(SELECTED_OPTION?.Consequence, SELECTED_OPTION?.score, BEST, NEXT_SCENARIO);
 
-
-    // Record the choice for the summary
-
-    if (currentScenarioId !== scenarios.Start) recordChoice(CURRENT_SCENARIO, SELECTED_OPTION);
-
-
-    // Move on to the next scenario, or the ending if there is none
-    
-    if (SELECTED_OPTION?.Next) showScenario(SELECTED_OPTION.Next);
-    else showEndingSummary();
 }
 
 
 // Returns the type for the path that the player is currently on
 export function getDayType() {
     return scenarios[currentScenarioId].Day_Type || '';
+}
+
+// Moves the scenario backwards
+// TODO: It seems like right now, the first move out image has a gap under the top, and it remains when we move back
+function regressScenario() {
+    const PREV_CHOICE = popChoice();
+
+    if(!PREV_CHOICE) showScenario(scenarios.Start);
+    else showScenario(PREV_CHOICE.id);
 }

@@ -138,7 +138,7 @@ main {
     width: 150px;
     height: auto;
     position: absolute;
-    left: 10px;
+    right: 10px;
     top: 10px;
 }
 
@@ -202,6 +202,20 @@ dialog[open]::backdrop {
     border-radius: 15px;
     padding: 8px 12px;
     min-height: 0px;
+}
+
+#retry-popup {
+    align-self: flex-start;
+    width: auto;
+    border-radius: 15px;
+    padding: 8px 12px;
+    min-height: 0px;
+}
+
+#popup-btns {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
 }
 
 #ending-screen {
@@ -408,4 +422,34 @@ body.title-screen #textbox {
 .guides-link:hover,
 .guides-link:focus-visible {
     text-decoration-thickness: 3px;
+}
+
+
+#back-btn {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    height: 45px;
+    background-color: var(--palette-purple);
+    border: none;
+    border-radius: 15px;
+    width: 60px;
+    color: var(--palette-white);
+    font: inherit;
+    box-shadow: var(--border-shadow);
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+#back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 5px 12px color-mix(in srgb, var(--palette-white) 50%, var(--palette-black));;
+}
+
+body.title-screen #back-btn {
+    display: none;
+}
+
+body.ending #back-btn {
+    display: none;
 }
