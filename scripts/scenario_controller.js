@@ -37,6 +37,21 @@ const SCENARIO_PHOTO_FOLDER = './images/';
 const PHOTO_OVERRIDES = {
 };
 
+// Vertical position for each photo
+const PHOTO_POSITIONS = {
+    'scenario1': 'center 15%',
+    'scenario2': 'center 58%',
+    'scenario4': 'center 80px',
+    'scenario6': 'center 45px',
+    'scenario17': 'center 30px'
+};
+
+function getPhotoPosition(path) {
+    const MATCH = path.match(/scenario(\d+)\.jpg$/);
+    return (MATCH && PHOTO_POSITIONS[`scenario${MATCH[1]}`]) || 'center center';
+}
+
+
 // Counts photo requests so an older photo that loads late cannot replace a newer one
 let backgroundRequest = 0;
 // Remembers the photo currently on screen so it can be restored while the next one loads
@@ -51,6 +66,7 @@ function setBackgroundFromList(paths, request) {
         if (request === backgroundRequest) {
             document.body.style.backgroundImage = `url("${path}")`;
             currentBackgroundPath = path;
+            document.body.style.backgroundPosition = getPhotoPosition(path);
         }
     };
     IMG.onerror = () => {
