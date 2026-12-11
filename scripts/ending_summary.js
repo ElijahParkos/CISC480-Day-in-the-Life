@@ -135,7 +135,9 @@ export function showEndingSummary() {
 
     const RANK = document.querySelector('#rank');
     RANK.textContent = RANK_TEXT;
-    if (PERCENTAGE >= 50) RANK.style.color = 'var(--palette-green)';
+    if (PERCENTAGE >= 70) RANK.style.color = 'var(--palette-green)';
+    else if (PERCENTAGE < 40) RANK.style.color = '#c62828';
+    else RANK.style.color = 'var(--palette-black)'
     RANK.hidden = false;
 
 
@@ -165,4 +167,6 @@ export function showEndingSummary() {
 
     const COMMENT_ELEMENT = document.querySelector('#comment');
     COMMENT_ELEMENT.textContent = COMMENT;
+
+
 }
