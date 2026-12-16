@@ -44,7 +44,7 @@ const PHOTO_POSITIONS = {
     'scenario1': 'center 15%',
     'scenario2': 'center 58%',
     'scenario4': 'center 80px',
-    'scenario6': 'center 45px',
+    'scenario6': 'center 50px',
     'scenario17': 'center 30px'
 };
 
@@ -69,6 +69,7 @@ function setBackgroundFromList(paths, request) {
             document.body.style.backgroundImage = `url("${path}")`;
             currentBackgroundPath = path;
             document.body.style.backgroundPosition = getPhotoPosition(path);
+            document.body.style.backgroundColor = '#8f7e63';
         }
     };
     IMG.onerror = () => {
@@ -78,7 +79,11 @@ function setBackgroundFromList(paths, request) {
 }
 function showScenarioBackground(scenarioId, dayType) {
     const MATCH = scenarioId.match(/^Scenario(\d+)$/);
-    if (!MATCH) return;
+    if (!MATCH) {
+    document.body.style.backgroundPosition = '';
+    document.body.style.backgroundColor = '';
+    return;
+}
     const NUMBER = Number(MATCH[1]);
     const PATHS = [getScenarioPhotoPath(NUMBER)];
     const OVERRIDE = PHOTO_OVERRIDES[`scenario${NUMBER}`];
