@@ -34,3 +34,5 @@ Demo 1: First-draft scoring system, bulk storyline/path concepts, basic code arc
 Demo 2: Detailed storylines, visual/UX design drafts, iterative code improvement (MVP).
 Demo 3: Final scoring system, visuals implemented, fine-tuned stories, everything working.
 Demo 4: Play testing with students, feedback applied, finishing touches, coordination with the gallery team.
+### How to Run:
+To play Day in the Life, simply visit the [GitHub Pages link](https://elijahparkos.github.io/CISC480-Day-in-the-Life/). No dependencies or installations are necessary.
