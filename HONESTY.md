@@ -4,6 +4,7 @@ Amber Kraft, Elijah Parkos, Kitty Marsh, Branden Shaffa
 ## Assignment
 CISC 480 Capstone Project Due Friday December 18th, 2026
 ## References
+- [MDN Web Docs](https://developer.mozilla.org/en-US/)
 - [W3 Schools JavaScript Tutorials](https://www.w3schools.com/js/default.asp)
 - [W3 Schools HTML Tutorials](https://www.w3schools.com/html/default.asp)
 - [W3 Schools CSS Tutorials](https://www.w3schools.com/css/default.asp)
