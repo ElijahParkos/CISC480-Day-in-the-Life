@@ -15,7 +15,7 @@ CISC 480 Capstone Project Due Friday December 18th, 2026
 - [University of St. Thomas Photos](https://www.stthomas.edu/admissions/undergraduate/virtual-tour/photo-gallery/) 
 
 ## Statement
-I confirm that this submission is my own work, that the above list of sources is complete, and that any assistance received or resources used are explicitly acknowledged above.
+We confirm that this submission is our own work, that the above list of sources is complete, and that any assistance received or resources used are explicitly acknowledged above.
 
 ## Signed
 Amber Kraft, December 18th, 2026\
